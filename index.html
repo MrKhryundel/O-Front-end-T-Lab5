@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ЛР5 - Події. Регулярні вирази (Варіант 5)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Блок форма + виведені дані -->
+  <main class="container">
+    <section class="form-section">
+      <h2>Форма для заповнення</h2>
+      <form id="dataForm" novalidate>
+        <!-- ПІБ -->
+        <label for="pib">ПІБ (Прізвище І.О.)</label>
+        <input id="pib" name="pib" type="text" placeholder="Петренко П.П." />
+
+        <!-- Факультет -->
+        <label for="faculty">Факультет (великі літери, приклад: FICT або ФІОТ)</label>
+        <input id="faculty" name="faculty" type="text" placeholder="FIOT" />
+
+        <!-- Дата народж. -->
+        <label for="birthdate">Дата народж. (dd.mm.yyyy)</label>
+        <input id="birthdate" name="birthdate" type="text" placeholder="25.03.2003" />
+
+        <!-- Адреса -->
+        <label for="address">Адреса (починається з "м.")</label>
+        <input id="address" name="address" type="text" placeholder="м. Київ" />
+
+        <!-- E-mail -->
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" placeholder="example@domain.com" />
+
+        <!-- Кнопка підтвердження -->
+        <div class="form-actions">
+          <button id="submitBtn" type="submit">Підтвердити</button>
+          <button id="clearBtn" type="button">Очистити</button>
+        </div>
+      </form>
+
+      <!-- Місце для повідомлень про помилки -->
+      <div id="errors" class="errors" aria-live="polite"></div>
+    </section>
+
+    <!-- Права частина: виведені дані -->
+    <section class="output-section">
+      <h2>Введені дані</h2>
+      <div id="output" class="output">
+        <p><strong>ПІБ:</strong> <span id="out_pib">---</span></p>
+        <p><strong>Факультет:</strong> <span id="out_faculty">---</span></p>
+        <p><strong>Варіант:</strong> <span id="out_variant">5</span></p>
+        <p><strong>Дата народж.:</strong> <span id="out_birthdate">---</span></p>
+        <p><strong>Адреса:</strong> <span id="out_address">---</span></p>
+        <p><strong>E-mail:</strong> <span id="out_email">---</span></p>
+      </div>
+
+      <!-- Палетка кольору для таблиці -->
+      <div class="palette">
+        <label for="colorPicker">Виберіть колір (Click / dblClick використовує цей колір): </label>
+        <input id="colorPicker" type="color" value="#007bff" />
+      </div>
+    </section>
+  </main>
+
+  <hr />
+
+  <!-- Таблиця 6x6 -->
+  <section class="table-section">
+    <h2>Таблиця</h2>
+    <div class="table-wrapper">
+      <table id="gridTable" aria-label="Таблиця 6 на 6"></table>
+    </div>
+    <p class="hint">Наведіть курсор на клітинку з номером вашого варіанта (5) - вона змінить колір на випадковий. Click - вибраний колір з палітри. Double-click - змінює колір усіх клітинок, крім вибраної.</p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

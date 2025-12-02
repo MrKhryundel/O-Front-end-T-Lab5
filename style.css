@@ -1,0 +1,110 @@
+/* Загальні стилі сторінки */
+:root{
+  --bg: #f7f9fb;
+  --panel: #ffffff;
+  --accent: #007bff;
+  --danger: #d9534f;
+  --ok: #28a745;
+  --muted: #6c757d;
+  --border: #e1e6ea;
+}
+
+*{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:#111;
+  padding:20px;
+}
+
+header{margin-bottom:18px;}
+h1{font-size:1.4rem;margin:0 0 6px 0;}
+p{margin:0 0 6px 0;color:var(--muted);}
+
+.container{
+  display:flex;
+  gap:24px;
+  align-items:flex-start;
+  margin-bottom:18px;
+}
+
+/* Секції форми та виводу */
+.form-section, .output-section{
+  background:var(--panel);
+  padding:16px;
+  border-radius:8px;
+  box-shadow:0 1px 3px rgba(16,24,40,0.04);
+  border:1px solid var(--border);
+}
+
+.form-section{flex:1; min-width:320px;}
+.output-section{width:320px;}
+
+/* Поля форми */
+form label{display:block;margin-top:10px;font-size:0.9rem;}
+input[type="text"], input[type="email"]{
+  width:100%;
+  padding:8px 10px;
+  margin-top:6px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  font-size:0.95rem;
+}
+input[type="color"]{margin-top:8px;height:36px;padding:4px;}
+
+.form-actions{
+  margin-top:12px;
+  display:flex;
+  gap:8px;
+}
+button{
+  background:var(--accent);
+  color:white;
+  border:none;
+  padding:8px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:600;
+}
+button[type="button"]{background:#6c757d;}
+button:active{transform:translateY(1px);}
+
+/* Помилки */
+.errors{margin-top:10px;color:var(--danger);font-weight:600;}
+
+/* Підсвітка полів з помилкою */
+input.error{
+  border-color:var(--danger);
+  box-shadow:0 0 0 3px rgba(217,83,79,0.08);
+}
+
+/* Виведені дані */
+.output p{margin:8px 0;font-size:0.95rem;}
+.output strong{width:100px;display:inline-block;color:var(--muted);}
+
+/* Таблиця */
+.table-section{margin-top:18px;background:var(--panel);padding:16px;border-radius:8px;border:1px solid var(--border);}
+.table-wrapper{overflow:auto;}
+table#gridTable{
+  border-collapse:collapse;width:100%;max-width:520px;margin-top:10px;
+}
+#gridTable td{
+  width:calc(100% / 6);
+  height:64px;
+  text-align:center;
+  vertical-align:middle;
+  border:1px solid #e9edf1;
+  font-weight:700;
+  cursor:default;
+  transition: background-color 0.18s ease, color 0.12s ease;
+  user-select:none;
+}
+
+/* Виділення клітинки, яка є варіантом користувача */
+.cell-variant{
+  outline:3px dashed rgba(0,123,255,0.15);
+}
+
+/* Підказка */
+.hint{color:var(--muted);font-size:0.9rem;margin-top:8px;}
